@@ -73,6 +73,18 @@ const serveFrontend = (request, response, pathname) => {
   return response.end('Not found');
 };
 
+// Returns null when the body is not valid JSON. A blank body counts as invalid unless allowBlank is set.
+const readJsonBody = async (request, {allowBlank = false} = {}) => {
+  let raw = '';
+  for await (const chunk of request) raw += chunk;
+  if (allowBlank && !raw.trim()) return {};
+  try {
+    return JSON.parse(raw) || {};
+  } catch {
+    return null;
+  }
+};
+
 createServer(async (request, response) => {
   const url = new URL(request.url, 'http://localhost');
   if (request.method === 'GET' && url.pathname === '/api/health') {
@@ -105,14 +117,8 @@ createServer(async (request, response) => {
   }
 
   if (request.method === 'POST' && url.pathname === '/api/bookings') {
-    let raw = '';
-    for await (const chunk of request) raw += chunk;
-    let body;
-    try {
-      body = JSON.parse(raw) || {};
-    } catch {
-      return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
-    }
+    const body = await readJsonBody(request);
+    if (!body) return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
     const {
       roomId,
       owner,
@@ -199,18 +205,9 @@ createServer(async (request, response) => {
   const cancelMatch = url.pathname.match(/^\/api\/bookings\/(\d+)\/cancel$/);
   if ((request.method === 'PATCH' || request.method === 'POST') && cancelMatch) {
     const bookingId = Number(cancelMatch[1]);
-    let raw = '';
-    for await (const chunk of request) raw += chunk;
-    let scope = 'single';
-    if (raw.trim()) {
-      let parsed;
-      try {
-        parsed = JSON.parse(raw);
-      } catch {
-        return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
-      }
-      if (parsed?.scope === 'following') scope = 'following';
-    }
+    const body = await readJsonBody(request, {allowBlank: true});
+    if (!body) return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
+    const scope = body.scope === 'following' ? 'following' : 'single';
 
     const existing = db
       .prepare('SELECT id, status, series_id AS seriesId, date, start_time AS startTime FROM bookings WHERE id = ?')
@@ -249,16 +246,10 @@ createServer(async (request, response) => {
   const rescheduleMatch = url.pathname.match(/^\/api\/bookings\/(\d+)\/reschedule$/);
   if (request.method === 'PATCH' && rescheduleMatch) {
     const bookingId = Number(rescheduleMatch[1]);
-    let raw = '';
-    for await (const chunk of request) raw += chunk;
-    let payload;
-    try {
-      payload = (raw.trim() && JSON.parse(raw)) || {};
-    } catch {
-      return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
-    }
+    const body = await readJsonBody(request, {allowBlank: true});
+    if (!body) return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
 
-    const {startTime, endTime} = payload;
+    const {startTime, endTime} = body;
     if (!isValidTimeRange(startTime, endTime)) {
       return send(response, 400, {error: 'Giờ kết thúc phải sau giờ bắt đầu'});
     }
