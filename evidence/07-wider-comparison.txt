@@ -1,0 +1,134 @@
+POST /api/bookings "{\"roomId\":2,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-02-01\",\"startTime\":\"01:00\",\"endTime\":\"01:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-02-01","2031-02-08","2031-02-15"]}
+POST /api/bookings "" -> 400 {"error":"Dữ liệu không hợp lệ"}
+PATCH /api/bookings/4/reschedule "" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/4/cancel "" -> 200 {"ok":true,"id":4,"status":"cancelled","cancelledIds":[4]}
+POST /api/bookings/5/cancel "" -> 200 {"ok":true,"id":5,"status":"cancelled","cancelledIds":[5]}
+PATCH /api/bookings/99999/cancel "" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":3,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-03-01\",\"startTime\":\"02:00\",\"endTime\":\"02:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-03-01","2031-03-08","2031-03-15"]}
+POST /api/bookings " " -> 400 {"error":"Dữ liệu không hợp lệ"}
+PATCH /api/bookings/7/reschedule " " -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/7/cancel " " -> 200 {"ok":true,"id":7,"status":"cancelled","cancelledIds":[7]}
+POST /api/bookings/8/cancel " " -> 200 {"ok":true,"id":8,"status":"cancelled","cancelledIds":[8]}
+PATCH /api/bookings/99999/cancel " " -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule " " -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":1,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-04-01\",\"startTime\":\"03:00\",\"endTime\":\"03:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-04-01","2031-04-08","2031-04-15"]}
+POST /api/bookings "\n\t" -> 400 {"error":"Dữ liệu không hợp lệ"}
+PATCH /api/bookings/10/reschedule "\n\t" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/10/cancel "\n\t" -> 200 {"ok":true,"id":10,"status":"cancelled","cancelledIds":[10]}
+POST /api/bookings/11/cancel "\n\t" -> 200 {"ok":true,"id":11,"status":"cancelled","cancelledIds":[11]}
+PATCH /api/bookings/99999/cancel "\n\t" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "\n\t" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":2,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-05-01\",\"startTime\":\"04:00\",\"endTime\":\"04:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-05-01","2031-05-08","2031-05-15"]}
+POST /api/bookings "﻿" -> 400 {"error":"Dữ liệu không hợp lệ"}
+PATCH /api/bookings/13/reschedule "﻿" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/13/cancel "﻿" -> 200 {"ok":true,"id":13,"status":"cancelled","cancelledIds":[13]}
+POST /api/bookings/14/cancel "﻿" -> 200 {"ok":true,"id":14,"status":"cancelled","cancelledIds":[14]}
+PATCH /api/bookings/99999/cancel "﻿" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "﻿" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":3,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-06-01\",\"startTime\":\"05:00\",\"endTime\":\"05:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-06-01","2031-06-08","2031-06-15"]}
+POST /api/bookings "{bad" -> 400 {"error":"Dữ liệu không hợp lệ"}
+PATCH /api/bookings/16/reschedule "{bad" -> 400 {"error":"Dữ liệu không hợp lệ"}
+PATCH /api/bookings/16/cancel "{bad" -> 400 {"error":"Dữ liệu không hợp lệ"}
+POST /api/bookings/17/cancel "{bad" -> 400 {"error":"Dữ liệu không hợp lệ"}
+PATCH /api/bookings/99999/cancel "{bad" -> 400 {"error":"Dữ liệu không hợp lệ"}
+PATCH /api/bookings/99999/reschedule "{bad" -> 400 {"error":"Dữ liệu không hợp lệ"}
+POST /api/bookings "{\"roomId\":1,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-07-01\",\"startTime\":\"06:00\",\"endTime\":\"06:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-07-01","2031-07-08","2031-07-15"]}
+POST /api/bookings "null" -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/19/reschedule "null" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/19/cancel "null" -> 200 {"ok":true,"id":19,"status":"cancelled","cancelledIds":[19]}
+POST /api/bookings/20/cancel "null" -> 200 {"ok":true,"id":20,"status":"cancelled","cancelledIds":[20]}
+PATCH /api/bookings/99999/cancel "null" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "null" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":2,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-08-01\",\"startTime\":\"07:00\",\"endTime\":\"07:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-08-01","2031-08-08","2031-08-15"]}
+POST /api/bookings "false" -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/22/reschedule "false" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/22/cancel "false" -> 200 {"ok":true,"id":22,"status":"cancelled","cancelledIds":[22]}
+POST /api/bookings/23/cancel "false" -> 200 {"ok":true,"id":23,"status":"cancelled","cancelledIds":[23]}
+PATCH /api/bookings/99999/cancel "false" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "false" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":3,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-09-01\",\"startTime\":\"08:00\",\"endTime\":\"08:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-09-01","2031-09-08","2031-09-15"]}
+POST /api/bookings "0" -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/25/reschedule "0" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/25/cancel "0" -> 200 {"ok":true,"id":25,"status":"cancelled","cancelledIds":[25]}
+POST /api/bookings/26/cancel "0" -> 200 {"ok":true,"id":26,"status":"cancelled","cancelledIds":[26]}
+PATCH /api/bookings/99999/cancel "0" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "0" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":1,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-10-01\",\"startTime\":\"00:00\",\"endTime\":\"00:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-10-01","2031-10-08","2031-10-15"]}
+POST /api/bookings "\"\"" -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/28/reschedule "\"\"" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/28/cancel "\"\"" -> 200 {"ok":true,"id":28,"status":"cancelled","cancelledIds":[28]}
+POST /api/bookings/29/cancel "\"\"" -> 200 {"ok":true,"id":29,"status":"cancelled","cancelledIds":[29]}
+PATCH /api/bookings/99999/cancel "\"\"" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "\"\"" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":2,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-11-01\",\"startTime\":\"01:00\",\"endTime\":\"01:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-11-01","2031-11-08","2031-11-15"]}
+POST /api/bookings "\"abc\"" -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/31/reschedule "\"abc\"" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/31/cancel "\"abc\"" -> 200 {"ok":true,"id":31,"status":"cancelled","cancelledIds":[31]}
+POST /api/bookings/32/cancel "\"abc\"" -> 200 {"ok":true,"id":32,"status":"cancelled","cancelledIds":[32]}
+PATCH /api/bookings/99999/cancel "\"abc\"" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "\"abc\"" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":3,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-12-01\",\"startTime\":\"02:00\",\"endTime\":\"02:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-12-01","2031-12-08","2031-12-15"]}
+POST /api/bookings "5" -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/34/reschedule "5" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/34/cancel "5" -> 200 {"ok":true,"id":34,"status":"cancelled","cancelledIds":[34]}
+POST /api/bookings/35/cancel "5" -> 200 {"ok":true,"id":35,"status":"cancelled","cancelledIds":[35]}
+PATCH /api/bookings/99999/cancel "5" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "5" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":1,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-01-01\",\"startTime\":\"03:00\",\"endTime\":\"03:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-01-01","2031-01-08","2031-01-15"]}
+POST /api/bookings "true" -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/37/reschedule "true" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/37/cancel "true" -> 200 {"ok":true,"id":37,"status":"cancelled","cancelledIds":[37]}
+POST /api/bookings/38/cancel "true" -> 200 {"ok":true,"id":38,"status":"cancelled","cancelledIds":[38]}
+PATCH /api/bookings/99999/cancel "true" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "true" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":2,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-02-02\",\"startTime\":\"04:00\",\"endTime\":\"04:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-02-02","2031-02-09","2031-02-16"]}
+POST /api/bookings "[]" -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/40/reschedule "[]" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/40/cancel "[]" -> 200 {"ok":true,"id":40,"status":"cancelled","cancelledIds":[40]}
+POST /api/bookings/41/cancel "[]" -> 200 {"ok":true,"id":41,"status":"cancelled","cancelledIds":[41]}
+PATCH /api/bookings/99999/cancel "[]" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "[]" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":3,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-03-02\",\"startTime\":\"05:00\",\"endTime\":\"05:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-03-02","2031-03-09","2031-03-16"]}
+POST /api/bookings "{}" -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/43/reschedule "{}" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/43/cancel "{}" -> 200 {"ok":true,"id":43,"status":"cancelled","cancelledIds":[43]}
+POST /api/bookings/44/cancel "{}" -> 200 {"ok":true,"id":44,"status":"cancelled","cancelledIds":[44]}
+PATCH /api/bookings/99999/cancel "{}" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "{}" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":1,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-04-02\",\"startTime\":\"06:00\",\"endTime\":\"06:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-04-02","2031-04-09","2031-04-16"]}
+POST /api/bookings "{\"scope\":\"following\"}" -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/46/reschedule "{\"scope\":\"following\"}" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/46/cancel "{\"scope\":\"following\"}" -> 200 {"ok":true,"id":46,"status":"cancelled","cancelledIds":[46,47,48]}
+POST /api/bookings/47/cancel "{\"scope\":\"following\"}" -> 200 {"ok":true,"id":47,"status":"cancelled","cancelledIds":[]}
+PATCH /api/bookings/99999/cancel "{\"scope\":\"following\"}" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "{\"scope\":\"following\"}" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":2,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-05-02\",\"startTime\":\"07:00\",\"endTime\":\"07:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-05-02","2031-05-09","2031-05-16"]}
+POST /api/bookings "{\"scope\":\"all\"}" -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/49/reschedule "{\"scope\":\"all\"}" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/49/cancel "{\"scope\":\"all\"}" -> 200 {"ok":true,"id":49,"status":"cancelled","cancelledIds":[49]}
+POST /api/bookings/50/cancel "{\"scope\":\"all\"}" -> 200 {"ok":true,"id":50,"status":"cancelled","cancelledIds":[50]}
+PATCH /api/bookings/99999/cancel "{\"scope\":\"all\"}" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "{\"scope\":\"all\"}" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":3,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-06-02\",\"startTime\":\"08:00\",\"endTime\":\"08:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-06-02","2031-06-09","2031-06-16"]}
+POST /api/bookings " {\"scope\":\"single\"} " -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/52/reschedule " {\"scope\":\"single\"} " -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/52/cancel " {\"scope\":\"single\"} " -> 200 {"ok":true,"id":52,"status":"cancelled","cancelledIds":[52]}
+POST /api/bookings/53/cancel " {\"scope\":\"single\"} " -> 200 {"ok":true,"id":53,"status":"cancelled","cancelledIds":[53]}
+PATCH /api/bookings/99999/cancel " {\"scope\":\"single\"} " -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule " {\"scope\":\"single\"} " -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+POST /api/bookings "{\"roomId\":1,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-07-02\",\"startTime\":\"00:00\",\"endTime\":\"00:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-07-02","2031-07-09","2031-07-16"]}
+POST /api/bookings "{\"startTime\":\"11:00\",\"endTime\":\"12:00\"}" -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/55/reschedule "{\"startTime\":\"11:00\",\"endTime\":\"12:00\"}" -> 200 {"ok":true,"id":55,"startTime":"11:00","endTime":"12:00"}
+PATCH /api/bookings/55/cancel "{\"startTime\":\"11:00\",\"endTime\":\"12:00\"}" -> 200 {"ok":true,"id":55,"status":"cancelled","cancelledIds":[55]}
+POST /api/bookings/56/cancel "{\"startTime\":\"11:00\",\"endTime\":\"12:00\"}" -> 200 {"ok":true,"id":56,"status":"cancelled","cancelledIds":[56]}
+PATCH /api/bookings/99999/cancel "{\"startTime\":\"11:00\",\"endTime\":\"12:00\"}" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "{\"startTime\":\"11:00\",\"endTime\":\"12:00\"}" -> 404 {"error":"Không tìm thấy lịch đặt"}
+POST /api/bookings "{\"roomId\":2,\"owner\":\"Nam\",\"title\":\"Mau\",\"date\":\"2031-08-02\",\"startTime\":\"01:00\",\"endTime\":\"01:30\",\"repeatWeekly\":true,\"weeks\":3}" -> 201 {"ok":true,"createdCount":3,"seriesId":"<uuid>","dates":["2031-08-02","2031-08-09","2031-08-16"]}
+POST /api/bookings "{\"startTime\":\"12:00\",\"endTime\":\"11:00\"}" -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/58/reschedule "{\"startTime\":\"12:00\",\"endTime\":\"11:00\"}" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/58/cancel "{\"startTime\":\"12:00\",\"endTime\":\"11:00\"}" -> 200 {"ok":true,"id":58,"status":"cancelled","cancelledIds":[58]}
+POST /api/bookings/59/cancel "{\"startTime\":\"12:00\",\"endTime\":\"11:00\"}" -> 200 {"ok":true,"id":59,"status":"cancelled","cancelledIds":[59]}
+PATCH /api/bookings/99999/cancel "{\"startTime\":\"12:00\",\"endTime\":\"11:00\"}" -> 404 {"error":"Không tìm thấy lịch đặt"}
+PATCH /api/bookings/99999/reschedule "{\"startTime\":\"12:00\",\"endTime\":\"11:00\"}" -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+[{"id":1,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Họp nhóm tuần","date":"2027-03-15","startTime":"09:00","endTime":"10:00","status":"booked","seriesId":null},{"id":3,"roomId":2,"roomName":"Phòng Trúc","owner":"Hà","title":"Phỏng vấn","date":"2027-03-15","startTime":"13:30","endTime":"14:30","status":"booked","seriesId":null},{"id":2,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Demo cho khách","date":"2027-03-16","startTime":"14:00","endTime":"15:30","status":"booked","seriesId":null},{"id":37,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-01-01","startTime":"03:00","endTime":"03:30","status":"cancelled","seriesId":"<uuid>"},{"id":38,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-01-08","startTime":"03:00","endTime":"03:30","status":"cancelled","seriesId":"<uuid>"},{"id":39,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-01-15","startTime":"03:00","endTime":"03:30","status":"booked","seriesId":"<uuid>"},{"id":4,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-02-01","startTime":"01:00","endTime":"01:30","status":"cancelled","seriesId":"<uuid>"},{"id":40,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-02-02","startTime":"04:00","endTime":"04:30","status":"cancelled","seriesId":"<uuid>"},{"id":5,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-02-08","startTime":"01:00","endTime":"01:30","status":"cancelled","seriesId":"<uuid>"},{"id":41,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-02-09","startTime":"04:00","endTime":"04:30","status":"cancelled","seriesId":"<uuid>"},{"id":6,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-02-15","startTime":"01:00","endTime":"01:30","status":"booked","seriesId":"<uuid>"},{"id":42,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-02-16","startTime":"04:00","endTime":"04:30","status":"booked","seriesId":"<uuid>"},{"id":7,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-03-01","startTime":"02:00","endTime":"02:30","status":"cancelled","seriesId":"<uuid>"},{"id":43,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-03-02","startTime":"05:00","endTime":"05:30","status":"cancelled","seriesId":"<uuid>"},{"id":8,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-03-08","startTime":"02:00","endTime":"02:30","status":"cancelled","seriesId":"<uuid>"},{"id":44,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-03-09","startTime":"05:00","endTime":"05:30","status":"cancelled","seriesId":"<uuid>"},{"id":9,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-03-15","startTime":"02:00","endTime":"02:30","status":"booked","seriesId":"<uuid>"},{"id":45,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-03-16","startTime":"05:00","endTime":"05:30","status":"booked","seriesId":"<uuid>"},{"id":10,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-04-01","startTime":"03:00","endTime":"03:30","status":"cancelled","seriesId":"<uuid>"},{"id":46,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-04-02","startTime":"06:00","endTime":"06:30","status":"cancelled","seriesId":"<uuid>"},{"id":11,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-04-08","startTime":"03:00","endTime":"03:30","status":"cancelled","seriesId":"<uuid>"},{"id":47,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-04-09","startTime":"06:00","endTime":"06:30","status":"cancelled","seriesId":"<uuid>"},{"id":12,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-04-15","startTime":"03:00","endTime":"03:30","status":"booked","seriesId":"<uuid>"},{"id":48,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-04-16","startTime":"06:00","endTime":"06:30","status":"cancelled","seriesId":"<uuid>"},{"id":13,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-05-01","startTime":"04:00","endTime":"04:30","status":"cancelled","seriesId":"<uuid>"},{"id":49,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-05-02","startTime":"07:00","endTime":"07:30","status":"cancelled","seriesId":"<uuid>"},{"id":14,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-05-08","startTime":"04:00","endTime":"04:30","status":"cancelled","seriesId":"<uuid>"},{"id":50,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-05-09","startTime":"07:00","endTime":"07:30","status":"cancelled","seriesId":"<uuid>"},{"id":15,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-05-15","startTime":"04:00","endTime":"04:30","status":"booked","seriesId":"<uuid>"},{"id":51,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-05-16","startTime":"07:00","endTime":"07:30","status":"booked","seriesId":"<uuid>"},{"id":16,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-06-01","startTime":"05:00","endTime":"05:30","status":"booked","seriesId":"<uuid>"},{"id":52,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-06-02","startTime":"08:00","endTime":"08:30","status":"cancelled","seriesId":"<uuid>"},{"id":17,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-06-08","startTime":"05:00","endTime":"05:30","status":"booked","seriesId":"<uuid>"},{"id":53,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-06-09","startTime":"08:00","endTime":"08:30","status":"cancelled","seriesId":"<uuid>"},{"id":18,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-06-15","startTime":"05:00","endTime":"05:30","status":"booked","seriesId":"<uuid>"},{"id":54,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-06-16","startTime":"08:00","endTime":"08:30","status":"booked","seriesId":"<uuid>"},{"id":19,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-07-01","startTime":"06:00","endTime":"06:30","status":"cancelled","seriesId":"<uuid>"},{"id":55,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-07-02","startTime":"11:00","endTime":"12:00","status":"cancelled","seriesId":"<uuid>"},{"id":20,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-07-08","startTime":"06:00","endTime":"06:30","status":"cancelled","seriesId":"<uuid>"},{"id":56,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-07-09","startTime":"00:00","endTime":"00:30","status":"cancelled","seriesId":"<uuid>"},{"id":21,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-07-15","startTime":"06:00","endTime":"06:30","status":"booked","seriesId":"<uuid>"},{"id":57,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-07-16","startTime":"00:00","endTime":"00:30","status":"booked","seriesId":"<uuid>"},{"id":22,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-08-01","startTime":"07:00","endTime":"07:30","status":"cancelled","seriesId":"<uuid>"},{"id":58,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-08-02","startTime":"01:00","endTime":"01:30","status":"cancelled","seriesId":"<uuid>"},{"id":23,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-08-08","startTime":"07:00","endTime":"07:30","status":"cancelled","seriesId":"<uuid>"},{"id":59,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-08-09","startTime":"01:00","endTime":"01:30","status":"cancelled","seriesId":"<uuid>"},{"id":24,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-08-15","startTime":"07:00","endTime":"07:30","status":"booked","seriesId":"<uuid>"},{"id":60,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-08-16","startTime":"01:00","endTime":"01:30","status":"booked","seriesId":"<uuid>"},{"id":25,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-09-01","startTime":"08:00","endTime":"08:30","status":"cancelled","seriesId":"<uuid>"},{"id":26,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-09-08","startTime":"08:00","endTime":"08:30","status":"cancelled","seriesId":"<uuid>"},{"id":27,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-09-15","startTime":"08:00","endTime":"08:30","status":"booked","seriesId":"<uuid>"},{"id":28,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-10-01","startTime":"00:00","endTime":"00:30","status":"cancelled","seriesId":"<uuid>"},{"id":29,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-10-08","startTime":"00:00","endTime":"00:30","status":"cancelled","seriesId":"<uuid>"},{"id":30,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mau","date":"2031-10-15","startTime":"00:00","endTime":"00:30","status":"booked","seriesId":"<uuid>"},{"id":31,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-11-01","startTime":"01:00","endTime":"01:30","status":"cancelled","seriesId":"<uuid>"},{"id":32,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-11-08","startTime":"01:00","endTime":"01:30","status":"cancelled","seriesId":"<uuid>"},{"id":33,"roomId":2,"roomName":"Phòng Trúc","owner":"Nam","title":"Mau","date":"2031-11-15","startTime":"01:00","endTime":"01:30","status":"booked","seriesId":"<uuid>"},{"id":34,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-12-01","startTime":"02:00","endTime":"02:30","status":"cancelled","seriesId":"<uuid>"},{"id":35,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-12-08","startTime":"02:00","endTime":"02:30","status":"cancelled","seriesId":"<uuid>"},{"id":36,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Mau","date":"2031-12-15","startTime":"02:00","endTime":"02:30","status":"booked","seriesId":"<uuid>"}]

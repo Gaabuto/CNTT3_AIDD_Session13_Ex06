@@ -1,0 +1,6 @@
+commit 9b10655
+refactor: read JSON request bodies through one shared helper
+
+
+ server/index.js | 49 ++++++++++++++++++++-----------------------------
+ 1 file changed, 20 insertions(+), 29 deletions(-)

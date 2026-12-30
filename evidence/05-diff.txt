@@ -1,0 +1,4 @@
+$ git diff --no-index before.txt after.txt
+warning: in the working copy of 'before.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'after.txt', LF will be replaced by CRLF the next time Git touches it
+exit code: 0   (0 = hai tệp giống hệt)
